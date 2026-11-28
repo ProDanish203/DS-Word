@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { AuthDivider } from "@/features/auth/components/auth-divider";
 import { AuthFormField } from "@/features/auth/components/auth-form-field";
 import { SocialAuthButtons } from "@/features/auth/components/social-auth-buttons";
-import { useLogin } from "@/features/auth/hooks/use-login";
+import { useLogin } from "@/hooks/auth.hooks";
 
 export default function SignInPage() {
   const loginMutation = useLogin();

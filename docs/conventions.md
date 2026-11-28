@@ -3,7 +3,8 @@
 ## Code organization
 
 - **One concern per file**; split when a file exceeds ~150 lines of logic or mixes layers (UI + data fetching + types).
-- **No monolith routes**: `page.tsx` composes feature components.
+- **Next.js routes:** `page.tsx` / `layout.tsx` hold screen-specific markup; use `features/` only for UI shared across routes.
+- **`apps/web` data layer:** `api/<domain>.api.ts` and `hooks/<domain>.hooks.ts` (hooks grouped by the API module they call).
 - **DB changes only in** `packages/db`.
 - **Nest API modules:** follow `docs/backend-module-architecture.md` (reference: `modules/auth/`).
 - Prefer **explicit modules** over generic `utils.ts` dumps.

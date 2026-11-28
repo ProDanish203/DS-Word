@@ -31,22 +31,25 @@ Domain modules stay under `modules/<domain>/`; **auth** is the template module.
 ## Frontend layout (Next.js)
 
 ```
-app/              App Router — route groups, thin pages
-  (root)/         Public / marketing / dashboard shell (e.g. page.tsx → `/`)
+app/              App Router — route groups; pages/layouts own screen markup
+  (root)/         App shell + dashboard routes
   (auth)/         Auth screens (`/sign-in`, `/forgot-password`, `/reset-password`, …)
 schema/           Zod form schemas + inferred input types (e.g. auth.schema.ts)
-api/              Axios client + domain API modules (e.g. auth.api.ts)
-features/<name>/  UI, hooks, react-hook-form wiring
+api/              Axios client + domain API modules (e.g. auth.api.ts, users.api.ts)
+hooks/            Domain React Query hooks (`*.hooks.ts`) + shared UI hooks (e.g. use-mobile.ts)
+features/<name>/  Reusable UI only (shared form/shell components)
 stores/           Zustand client state
 components/ui/    shadcn primitives
-lib/              Shared utils (cn)
+lib/              `cn`, shared constants (e.g. auth cookie key)
 ```
 
-- **Forms:** Zod (`schema/`) + react-hook-form + `@hookform/resolvers`.
+- **Forms:** Zod (`schema/`) + react-hook-form + `@hookform/resolvers`; auth pages keep form JSX in `app/(auth)/*/page.tsx` unless reused.
 - **Server state:** TanStack React Query (`providers/react-query.provider.tsx`, composed in `providers/index.tsx`).
 - **API:** `api/client.ts` (axios); `api/types.ts` (`ApiEnvelope`, `ApiResult`); `api/utils.ts` (`fromEnvelope`, `messageFromError`); domain `*.api.ts` modules.
+- **Hooks:** one `hooks/<domain>.hooks.ts` per API domain; each hook lives in the file for the API module its query/mutation calls (logout → `auth.hooks.ts`, profile → `user.hooks.ts`).
+- **Avoid:** single-consumer `features/*/lib`, `config`, or one-off layout wrapper components — inline or colocate in `app/`.
 
-Routes should not contain large business logic.
+Keep route files focused on composition; put API/query logic in `api/` and `hooks/`, not in `features/`.
 
 ## Data
 

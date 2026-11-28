@@ -12,3 +12,4 @@ alwaysApply: true
 5. **Scope**: minimal diffs; match existing patterns; workspace scope `@ds-word/*`.
 6. **API modules**: `docs/backend-module-architecture.md` — auth is the template.
 7. **Skills**: use `.cursor/skills/` for domain workflows (frontend, backend, db, turborepo).
+8. **Web layout** (`apps/web`): pages/layouts own screen markup; `features/<name>/` is **shared UI only** (no per-file hooks/lib/config for single consumers). Data layer: `api/<domain>.api.ts` + `hooks/<domain>.hooks.ts` (hook file follows the **API module** it primarily calls — e.g. logout in `auth.hooks.ts`). See `docs/architecture.md` and skill `ds-word-nextjs-frontend`.

@@ -19,3 +19,5 @@ Persistent IDE rules: [`.cursor/rules/`](./.cursor/rules/).
 Project skills: [`.cursor/skills/`](./.cursor/skills/).
 
 **Current focus:** see `docs/task-tracker.md`. **API modules:** follow `docs/backend-module-architecture.md` (auth = reference).
+
+**Web (`apps/web`):** `api/<domain>.api.ts` + `hooks/<domain>.hooks.ts` (hooks follow the API module they call); `features/` for shared UI only; pages/layouts own screen markup — see `docs/architecture.md` and skill `ds-word-nextjs-frontend`.

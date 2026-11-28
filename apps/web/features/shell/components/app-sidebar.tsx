@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { LucideIcon } from "lucide-react";
+import { Bell, FileText, Inbox, LayoutDashboard, Trash2 } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -15,9 +17,26 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { SHELL_NAV_ITEMS } from "../config/nav-items";
-import { isNavActive } from "../lib/is-nav-active";
 import { SidebarUserMenu } from "./sidebar-user-menu";
+
+const SHELL_NAV_ITEMS: {
+  title: string;
+  href: string;
+  icon: LucideIcon;
+}[] = [
+  { title: "Dashboard", href: "/", icon: LayoutDashboard },
+  { title: "My documents", href: "/documents", icon: FileText },
+  { title: "Invite requests", href: "/invites", icon: Inbox },
+  { title: "Trash", href: "/trash", icon: Trash2 },
+  { title: "Notifications", href: "/notifications", icon: Bell },
+];
+
+function isNavActive(pathname: string, href: string) {
+  if (href === "/") {
+    return pathname === "/";
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function AppSidebar() {
   const pathname = usePathname();

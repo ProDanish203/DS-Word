@@ -17,9 +17,23 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { useCurrentUser } from "../hooks/use-current-user";
-import { useLogout } from "../hooks/use-logout";
-import { getDisplayName, getInitials } from "../lib/user-display";
+import { useLogout } from "@/hooks/auth.hooks";
+import { useCurrentUser } from "@/hooks/user.hooks";
+
+function getDisplayName(name: string | null | undefined, email: string) {
+  const trimmed = name?.trim();
+  if (trimmed) return trimmed;
+  return email.split("@")[0] ?? email;
+}
+
+function getInitials(name: string | null | undefined, email: string) {
+  const display = getDisplayName(name, email);
+  const parts = display.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) {
+    return `${parts[0]?.[0] ?? ""}${parts[1]?.[0] ?? ""}`.toUpperCase();
+  }
+  return display.slice(0, 2).toUpperCase();
+}
 
 export function SidebarUserMenu() {
   const router = useRouter();
