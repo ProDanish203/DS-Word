@@ -1,16 +1,30 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export default function ResetPasswordPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-8">
-      <h1 className="text-2xl font-semibold">Reset password</h1>
-      <p className="text-muted-foreground max-w-sm text-center text-sm">
-        Set a new password — coming in Phase 1 auth.
-      </p>
-      <Button asChild variant="outline">
-        <Link href="/sign-in">Back to sign in</Link>
-      </Button>
-    </main>
+    <>
+      <div className="mb-8 lg:hidden">
+        <p className="text-lg font-semibold tracking-tight">DS-Word</p>
+        <p className="text-muted-foreground mt-1 text-sm">Set a new password</p>
+      </div>
+      <div className="mx-auto w-full max-w-sm space-y-4">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Reset password
+          </h1>
+          <p className="text-muted-foreground text-sm">
+            Set a new password — coming in a later phase.
+          </p>
+        </div>
+        <Link
+          href="/sign-in"
+          className={cn(buttonVariants({ variant: "outline" }), "w-full")}
+        >
+          Back to sign in
+        </Link>
+      </div>
+    </>
   );
 }

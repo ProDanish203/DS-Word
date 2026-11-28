@@ -1,8 +1,9 @@
 import axios from "axios";
+import { TOKEN_KEY } from "@/lib/constants";
 
 const getAccessToken = () => {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem("token");
+  return localStorage.getItem(TOKEN_KEY);
 };
 
 const api = axios.create({

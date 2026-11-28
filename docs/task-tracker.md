@@ -47,7 +47,7 @@ _Update this table whenever the team moves to a new phase or module._
 | ---------------------------------------------------- | ----- | -------------- | ---- | ---- | ----------- |
 | [foundation](#module-foundation)                     | 0     | 🔄 In progress | 16   | 2    | 0           |
 | [platform-infra](#module-platform-infra)             | 0     | 🔄 In progress | 6    | 1    | 0           |
-| [auth](#module-auth)                                 | 1     | ⬜ Not started | 0    | 13   | 0           |
+| [auth](#module-auth)                                 | 1     | 🔄 In progress | 8    | 5    | 0           |
 | [users](#module-users)                               | 1+    | ⬜ Not started | 0    | 3    | 0           |
 | [documents](#module-documents)                       | 2     | 🔄 In progress | 3    | 3    | 0           |
 | [folders](#module-folders)                           | 2     | ⬜ Not started | 0    | 4    | 0           |
@@ -112,21 +112,21 @@ _Recompute Done/Todo counts when you edit module tables (approximate is fine)._
 **Scope:** Registration, login, OAuth, SSO extensibility, password reset, session/JWT.  
 **Code:** `packages/db` (models), `apps/api/src/modules/auth/`, `apps/web/features/auth/`, `apps/web/app/(auth)/*` routes
 
-| ID   | Task                                                   | Status        | Notes                                  |
-| ---- | ------------------------------------------------------ | ------------- | -------------------------------------- |
-| A-01 | Auth fields on User (`provider`, password, googleId)   | `done`        | Session/reset tokens later             |
-| A-02 | Migration for schema                                   | `in_progress` | `initial_schema` migration             |
-| A-03 | Password hashing (`password.crypto.ts`, scrypt + salt) | `done`        | `common/utils`                         |
-| A-04 | Register + login API (httpOnly cookie)                 | `done`        |                                        |
-| A-05 | JWT auth (cookie + Bearer)                             | `done`        | `JWT_SECRET`, `JWT_EXPIRES_IN_SECONDS` |
-| A-06 | `AuthGuard`, `@User()`, `@Roles()`                     | `done`        | Session user via `GET /users/me`       |
-| A-07 | Google OAuth (API + callback)                          | `done`        | Needs Google env vars                  |
-| A-08 | SSO provider interface (extensible)                    | `todo`        | Stub second provider optional          |
-| A-09 | Forgot password + reset password API                   | `deferred`    | **Phase 2** (not Phase 1)              |
-| A-10 | Email verification                                     | `deferred`    | Confirm with user in A-01 design       |
-| A-11 | Web: sign-up / sign-in forms                           | `todo`        | shadcn                                 |
-| A-12 | Web: forgot / reset password UI                        | `todo`        |                                        |
-| A-13 | Web: protected layout + redirect                       | `todo`        | After A-05                             |
+| ID   | Task                                                   | Status        | Notes                                    |
+| ---- | ------------------------------------------------------ | ------------- | ---------------------------------------- |
+| A-01 | Auth fields on User (`provider`, password, googleId)   | `done`        | Session/reset tokens later               |
+| A-02 | Migration for schema                                   | `in_progress` | `initial_schema` migration               |
+| A-03 | Password hashing (`password.crypto.ts`, scrypt + salt) | `done`        | `common/utils`                           |
+| A-04 | Register + login API (httpOnly cookie)                 | `done`        |                                          |
+| A-05 | JWT auth (cookie + Bearer)                             | `done`        | `JWT_SECRET`, `JWT_EXPIRES_IN_SECONDS`   |
+| A-06 | `AuthGuard`, `@User()`, `@Roles()`                     | `done`        | Session user via `GET /users/me`         |
+| A-07 | Google OAuth (API + callback)                          | `done`        | Needs Google env vars                    |
+| A-08 | SSO provider interface (extensible)                    | `todo`        | Stub second provider optional            |
+| A-09 | Forgot password + reset password API                   | `deferred`    | **Phase 2** (not Phase 1)                |
+| A-10 | Email verification                                     | `deferred`    | Confirm with user in A-01 design         |
+| A-11 | Web: sign-up / sign-in forms                           | `done`        | 2025-11-29 — two-column auth UI + API    |
+| A-12 | Web: forgot / reset password UI                        | `todo`        |                                          |
+| A-13 | Web: protected layout + redirect                       | `done`        | `proxy.ts` + `token` cookie (web origin) |
 
 ---
 
@@ -268,5 +268,7 @@ _Recompute Done/Todo counts when you edit module tables (approximate is fine)._
 | 2025-11-28 | Initial Prisma schema + `docs/data-model.md`; migrate pending DB    |
 | 2025-11-29 | Document + collaborator API modules; `DocumentComment` + content    |
 | 2025-11-29 | Document list/get/trash/folder/duplicate + invite inbox & ownership |
+| 2025-11-29 | Web auth sign-in/sign-up UI (A-11); shadcn input/label/separator    |
+| 2025-11-29 | Next.js `proxy.ts` route guards + web session cookie (A-13)         |
 
 _Append a row when you materially update module status or active focus._
