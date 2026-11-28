@@ -71,13 +71,13 @@ modules/documents/
   dto/documents.dto.ts
 ```
 
-| File | Responsibility |
-|------|----------------|
-| `*.module.ts` | Imports (`JwtModule`, etc.), providers, exports |
+| File              | Responsibility                                                      |
+| ----------------- | ------------------------------------------------------------------- |
+| `*.module.ts`     | Imports (`JwtModule`, etc.), providers, exports                     |
 | `*.controller.ts` | `@ApiTags`, routes, `@UseGuards`, `@Body` DTOs, delegate to service |
-| `*.service.ts` | Business logic, Prisma, errors, success payloads |
-| `dto/*.ts` | `class-validator` + `@ApiProperty` (+ example values) |
-| `strategies/` | Passport strategies for OAuth (auth only today) |
+| `*.service.ts`    | Business logic, Prisma, errors, success payloads                    |
+| `dto/*.ts`        | `class-validator` + `@ApiProperty` (+ example values)               |
+| `strategies/`     | Passport strategies for OAuth (auth only today)                     |
 
 Register every module in `app.module.ts`.
 
@@ -128,14 +128,14 @@ try {
 
 ## Authentication & current user
 
-| Piece | Location |
-|-------|----------|
-| Cookie | Name `token`, httpOnly; set in `AuthService.setJwtTokenToCookies` |
-| JWT payload | `{ id, email, role }` — `JwtPayload` in `index.types.ts` |
-| Guard | `AuthGuard` — reads cookie or `Authorization: Bearer` |
-| Current user in handlers | **`@User() user: RequestUser`** — not `@Req()` for user fields |
-| Role gate | `@UseGuards(AuthGuard)` + `@Roles(UserRole.ADMIN, …)` |
-| Logout | `@UseGuards(AuthGuard)` + pass `Request` only when cookie clear needs it |
+| Piece                    | Location                                                                 |
+| ------------------------ | ------------------------------------------------------------------------ |
+| Cookie                   | Name `token`, httpOnly; set in `AuthService.setJwtTokenToCookies`        |
+| JWT payload              | `{ id, email, role }` — `JwtPayload` in `index.types.ts`                 |
+| Guard                    | `AuthGuard` — reads cookie or `Authorization: Bearer`                    |
+| Current user in handlers | **`@User() user: RequestUser`** — not `@Req()` for user fields           |
+| Role gate                | `@UseGuards(AuthGuard)` + `@Roles(UserRole.ADMIN, …)`                    |
+| Logout                   | `@UseGuards(AuthGuard)` + pass `Request` only when cookie clear needs it |
 
 `Request.user` is typed via `express.d.ts`; populated by `AuthGuard` using `userAuthSelect` from `user.query.ts`.
 
@@ -221,12 +221,12 @@ When adding a module, mirror auth where it applies:
 
 ## Quick imports cheat sheet
 
-| Need | Import from |
-|------|-------------|
-| Prisma DB | `PrismaService` → `prisma.client` |
-| Enums | `@ds-word/db` (`UserRole`, …) |
-| Throw HTTP error | `throwError`, `assertDefined` → `common/utils/helpers.utils.ts` |
-| User select | `userSafeSelect` / `userAuthSelect` → `common/queries/user.query.ts` |
-| Handler user | `@User()` → `common/decorators/user.decorator.ts` |
-| Roles metadata | `@Roles()` → `common/decorators/roles.decorator.ts` |
-| Shared DTO types / pagination | `common/types/index.types.ts` |
+| Need                          | Import from                                                          |
+| ----------------------------- | -------------------------------------------------------------------- |
+| Prisma DB                     | `PrismaService` → `prisma.client`                                    |
+| Enums                         | `@ds-word/db` (`UserRole`, …)                                        |
+| Throw HTTP error              | `throwError`, `assertDefined` → `common/utils/helpers.utils.ts`      |
+| User select                   | `userSafeSelect` / `userAuthSelect` → `common/queries/user.query.ts` |
+| Handler user                  | `@User()` → `common/decorators/user.decorator.ts`                    |
+| Roles metadata                | `@Roles()` → `common/decorators/roles.decorator.ts`                  |
+| Shared DTO types / pagination | `common/types/index.types.ts`                                        |

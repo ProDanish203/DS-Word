@@ -6,10 +6,7 @@ import type { CookieOptions, Request, Response } from "express";
 import { userSafeSelect } from "../../common/queries/user.query";
 import { PrismaService } from "../../common/services/prisma.service";
 import type { GoogleUser, JwtPayload } from "../../common/types/index.types";
-import {
-  assertDefined,
-  throwError,
-} from "../../common/utils/helpers.utils";
+import { assertDefined, throwError } from "../../common/utils/helpers.utils";
 import { hashPassword, verifyPassword } from "../../common/utils/hash";
 import type { LoginDto, RegisterDto } from "./dto/auth.dto";
 
@@ -21,10 +18,7 @@ export class AuthService {
     private readonly configService: ConfigService,
   ) {}
 
-  async register(
-    { email, name, password, role }: RegisterDto,
-    res: Response,
-  ) {
+  async register({ email, name, password, role }: RegisterDto, res: Response) {
     try {
       const userExists = await this.prisma.client.user.findUnique({
         where: { email },
@@ -75,8 +69,16 @@ export class AuthService {
       if (userExists.provider !== AuthProvider.EMAIL) {
         throwError("Invalid Credentials", HttpStatus.NOT_FOUND);
       }
-      assertDefined(userExists.password, "Invalid Credentials", HttpStatus.NOT_FOUND);
-      assertDefined(userExists.salt, "Invalid Credentials", HttpStatus.NOT_FOUND);
+      assertDefined(
+        userExists.password,
+        "Invalid Credentials",
+        HttpStatus.NOT_FOUND,
+      );
+      assertDefined(
+        userExists.salt,
+        "Invalid Credentials",
+        HttpStatus.NOT_FOUND,
+      );
 
       const isValidPassword = verifyPassword({
         password,
@@ -209,8 +211,7 @@ export class AuthService {
     const maxAge = Number(
       this.configService.get<string>("JWT_COOKIE_MAX_AGE_MS") ?? 604_800_000,
     );
-    const isProd =
-      this.configService.get<string>("NODE_ENV") === "production";
+    const isProd = this.configService.get<string>("NODE_ENV") === "production";
 
     return {
       maxAge,
@@ -223,8 +224,7 @@ export class AuthService {
 
   private rethrow(error: unknown, fallbackStatus: HttpStatus): void {
     if (error instanceof HttpException) throw error;
-    const message =
-      error instanceof Error ? error.message : "Unexpected error";
+    const message = error instanceof Error ? error.message : "Unexpected error";
     throwError(message, fallbackStatus);
   }
 }

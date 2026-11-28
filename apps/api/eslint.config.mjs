@@ -1,4 +1,4 @@
-import { config } from "@ds-word/eslint-config/base";
+import { nestJsConfig } from "@ds-word/eslint-config/nest-js";
 
 /** @type {import("eslint").Linter.Config[]} */
-export default [...config];
+export default [...nestJsConfig];

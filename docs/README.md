@@ -2,19 +2,19 @@
 
 **Read this folder first.** It is the source of truth for project intent, architecture, and how work should be structured.
 
-| Document | Purpose |
-|----------|---------|
-| [overview.md](./overview.md) | What DS-Word is, goals, and non-goals |
-| [architecture.md](./architecture.md) | Monorepo layout, apps, packages, boundaries |
-| [tech-stack.md](./tech-stack.md) | Versions, libraries, and conventions |
-| [features-roadmap.md](./features-roadmap.md) | Core features by phase (coarse) |
-| [task-tracker.md](./task-tracker.md) | **Module task list — done / todo / in progress (maintain this)** |
-| [conventions.md](./conventions.md) | Modular code, naming, files, and agent workflow |
-| [development.md](./development.md) | Local setup, env, scripts, and databases |
-| [data-model.md](./data-model.md) | Prisma entities, folders, collaboration |
-| [backend-module-architecture.md](./backend-module-architecture.md) | **API modules, `common/`, responses, queries, auth** |
-| [api-conventions.md](./api-conventions.md) | API prefix, errors, Swagger |
-| [nest-service-pattern.md](./nest-service-pattern.md) | Pointer → backend-module-architecture |
+| Document                                                           | Purpose                                                          |
+| ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| [overview.md](./overview.md)                                       | What DS-Word is, goals, and non-goals                            |
+| [architecture.md](./architecture.md)                               | Monorepo layout, apps, packages, boundaries                      |
+| [tech-stack.md](./tech-stack.md)                                   | Versions, libraries, and conventions                             |
+| [features-roadmap.md](./features-roadmap.md)                       | Core features by phase (coarse)                                  |
+| [task-tracker.md](./task-tracker.md)                               | **Module task list — done / todo / in progress (maintain this)** |
+| [conventions.md](./conventions.md)                                 | Modular code, naming, files, and agent workflow                  |
+| [development.md](./development.md)                                 | Local setup, env, scripts, and databases                         |
+| [data-model.md](./data-model.md)                                   | Prisma entities, folders, collaboration                          |
+| [backend-module-architecture.md](./backend-module-architecture.md) | **API modules, `common/`, responses, queries, auth**             |
+| [api-conventions.md](./api-conventions.md)                         | API prefix, errors, Swagger                                      |
+| [nest-service-pattern.md](./nest-service-pattern.md)               | Pointer → backend-module-architecture                            |
 
 ## Current phase
 

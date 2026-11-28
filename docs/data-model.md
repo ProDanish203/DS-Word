@@ -4,24 +4,24 @@ Source: `packages/db/prisma/schema.prisma`
 
 ## User & auth
 
-| Field | Notes |
-|-------|--------|
-| `provider` | `EMAIL` or `GOOGLE` — how the account was created |
+| Field               | Notes                                                                                |
+| ------------------- | ------------------------------------------------------------------------------------ |
+| `provider`          | `EMAIL` or `GOOGLE` — how the account was created                                    |
 | `password` + `salt` | Set for `EMAIL`; hashed via `common/utils/password.crypto.ts` (Node `crypto.scrypt`) |
-| `googleId` | Unique when linked to Google |
-| `role` (`UserRole`) | `USER` \| `ADMIN` — platform-wide (not document ACL) |
-| `bio` | Optional short profile text (max 500 chars) |
-| `picture` | Google OAuth avatar URL (`http…`) or S3 object key (resolved via CloudFront in API) |
+| `googleId`          | Unique when linked to Google                                                         |
+| `role` (`UserRole`) | `USER` \| `ADMIN` — platform-wide (not document ACL)                                 |
+| `bio`               | Optional short profile text (max 500 chars)                                          |
+| `picture`           | Google OAuth avatar URL (`http…`) or S3 object key (resolved via CloudFront in API)  |
 
 ## Folders
 
 **Current:** adjacency list (`Folder.parentId` → self-reference, cascade delete on children).
 
-| Approach | Pros | Cons |
-|----------|------|------|
-| **Adjacency list** (now) | Simple moves/renames; minimal columns | Deep trees need recursive CTE |
-| **Materialized path** | Fast `path` prefix search (`/userId/folderA/`) | Path rewrites on move |
-| **Closure table** | Fast “all descendants” queries | Extra table + more writes |
+| Approach                 | Pros                                           | Cons                          |
+| ------------------------ | ---------------------------------------------- | ----------------------------- |
+| **Adjacency list** (now) | Simple moves/renames; minimal columns          | Deep trees need recursive CTE |
+| **Materialized path**    | Fast `path` prefix search (`/userId/folderA/`) | Path rewrites on move         |
+| **Closure table**        | Fast “all descendants” queries                 | Extra table + more writes     |
 
 Start with adjacency list; add `path` or closure only if profiling shows need.
 
@@ -40,10 +40,10 @@ Invite by email: set `inviteeEmail` when no `User` yet; backfill `inviteeId` on 
 
 ## Cascading summary
 
-| Parent delete | Child behavior |
-|---------------|----------------|
-| User (owner) | Folders cascade |
-| User (creator) | Documents **restrict** |
-| User (collaborator) | Collaborator rows cascade |
-| Folder | Child folders cascade; documents `folderId` → null |
-| Document | Collaborators + invites cascade |
+| Parent delete       | Child behavior                                     |
+| ------------------- | -------------------------------------------------- |
+| User (owner)        | Folders cascade                                    |
+| User (creator)      | Documents **restrict**                             |
+| User (collaborator) | Collaborator rows cascade                          |
+| Folder              | Child folders cascade; documents `folderId` → null |
+| Document            | Collaborators + invites cascade                    |

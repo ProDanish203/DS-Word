@@ -2,12 +2,12 @@
 
 ## Monorepo (Turborepo + pnpm)
 
-| Workspace | Role |
-|-----------|------|
-| `apps/web` | Next.js App Router; all user-facing UI; shadcn components under `components/ui` |
-| `apps/api` | NestJS — [backend-module-architecture.md](./backend-module-architecture.md), [api-conventions.md](./api-conventions.md) |
-| `packages/db` | **Only** place for `schema.prisma`, migrations, and Prisma client export |
-| `packages/*-config` | Shared ESLint and TypeScript config |
+| Workspace           | Role                                                                                                                    |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `apps/web`          | Next.js App Router; all user-facing UI; shadcn components under `components/ui`                                         |
+| `apps/api`          | NestJS — [backend-module-architecture.md](./backend-module-architecture.md), [api-conventions.md](./api-conventions.md) |
+| `packages/db`       | **Only** place for `schema.prisma`, migrations, and Prisma client export                                                |
+| `packages/*-config` | Shared ESLint and TypeScript config                                                                                     |
 
 **Rule:** Apps do not define Prisma models. API and scripts import `@ds-word/db`.
 

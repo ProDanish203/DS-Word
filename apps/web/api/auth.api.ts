@@ -1,4 +1,9 @@
-import type { ForgotPasswordInput, LoginInput, RegisterInput, ResetPasswordInput } from "@/schema/auth.schema";
+import type {
+  ForgotPasswordInput,
+  LoginInput,
+  RegisterInput,
+  ResetPasswordInput,
+} from "@/schema/auth.schema";
 import type { ApiResult } from "./types";
 import api from "./client";
 import { fromEnvelope, messageFromError } from "./utils";

@@ -20,11 +20,11 @@ Copy env examples:
 
 ## Workspaces
 
-| Package | Description |
-|---------|-------------|
-| `web` | Next.js + shadcn + Tailwind |
-| `api` | NestJS API |
-| `@ds-word/db` | Prisma schema & client |
+| Package       | Description                      |
+| ------------- | -------------------------------- |
+| `web`         | Next.js + shadcn + Tailwind      |
+| `api`         | NestJS API                       |
+| `@ds-word/db` | Prisma schema & client           |
 | `@ds-word/ui` | Optional shared React primitives |
 
 ## Scripts

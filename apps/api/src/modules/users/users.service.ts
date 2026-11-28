@@ -12,10 +12,7 @@ import {
 import { PrismaService } from "../../common/services/prisma.service";
 import { StorageService } from "../../common/storage/storage.service";
 import type { MulterFile } from "../../common/types/index.types";
-import {
-  assertDefined,
-  throwError,
-} from "../../common/utils/helpers.utils";
+import { assertDefined, throwError } from "../../common/utils/helpers.utils";
 import {
   isS3PictureKey,
   resolveUserPicture,
@@ -183,8 +180,7 @@ export class UsersService {
 
   private rethrow(error: unknown, fallbackStatus: HttpStatus): void {
     if (error instanceof HttpException) throw error;
-    const message =
-      error instanceof Error ? error.message : "Unexpected error";
+    const message = error instanceof Error ? error.message : "Unexpected error";
     throwError(message, fallbackStatus);
   }
 }

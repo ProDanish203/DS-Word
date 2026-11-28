@@ -41,10 +41,7 @@ export class UsersController {
 
   @Patch("me")
   @ApiOperation({ summary: "Update name and/or bio" })
-  updateProfile(
-    @User("id") userId: string,
-    @Body() dto: UpdateProfileDto,
-  ) {
+  updateProfile(@User("id") userId: string, @Body() dto: UpdateProfileDto) {
     return this.usersService.updateProfile(userId, dto);
   }
 

@@ -1,0 +1,15 @@
+.cursor
+node_modules
+.pnpm-store
+dist
+.next
+out
+build
+coverage
+.turbo
+.vercel
+pnpm-lock.yaml
+*.mdc
+
+# Generated / vendor
+packages/db/prisma/migrations/**/*.sql

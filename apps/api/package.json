@@ -2,11 +2,12 @@
   "name": "api",
   "version": "0.0.0",
   "private": true,
+  "prettier": "@ds-word/prettier-config",
   "scripts": {
     "build": "nest build",
     "dev": "nest start --watch",
     "start": "node dist/main.js",
-    "lint": "eslint \"src/**/*.ts\" --max-warnings 0",
+    "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
