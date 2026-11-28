@@ -66,26 +66,26 @@ _Recompute Done/Todo counts when you edit module tables (approximate is fine)._
 **Scope:** Monorepo, agent context, app scaffolds, shared packages.  
 **Code:** repo root, `docs/`, `.cursor/`, `apps/web`, `apps/api`, `packages/*`
 
-| ID   | Task                                                  | Status | Notes                          |
-| ---- | ----------------------------------------------------- | ------ | ------------------------------ |
-| F-01 | Turborepo + pnpm workspaces                           | `done` |                                |
-| F-02 | Root `docs/` agent documentation                      | `done` |                                |
-| F-03 | `.cursor/rules` + project skills                      | `done` |                                |
-| F-04 | `AGENTS.md` entry point                               | `done` |                                |
-| F-05 | `apps/web` Next.js scaffold                           | `done` |                                |
-| F-06 | Tailwind v4 + shadcn pattern (`components/ui`)        | `done` | Button + theme                 |
-| F-07 | `apps/api` NestJS scaffold                            | `done` |                                |
-| F-08 | `modules/health` + `GET /health`                      | `done` |                                |
-| F-09 | `packages/db` Prisma package                          | `done` |                                |
-| F-10 | Prisma domain schema (User, Folder, Document, collab) | `done` | See `docs/data-model.md`       |
-| F-11 | `@ds-word/*` package rename                           | `done` | From `@repo`                   |
-| F-12 | Remove template `apps/docs` app                       | `done` | Root `docs/` only              |
-| F-13 | `docker-compose` Postgres                             | `done` |                                |
-| F-14 | Web home + `/sign-in` placeholder                     | `done` |                                |
-| F-17 | Web `schema/`, `api/`, `stores/` layout + auth stubs  | `done` | zod, RHF, zustand, react-query |
-| F-18 | API `src/common/*` folder scaffold                    | `done` | decorators … utils             |
-| F-15 | First Prisma migration applied locally                | `todo` | After auth schema              |
-| F-16 | Env files documented + local `.env` pattern           | `todo` | User copies examples           |
+| ID   | Task                                                    | Status | Notes                                  |
+| ---- | ------------------------------------------------------- | ------ | -------------------------------------- |
+| F-01 | Turborepo + pnpm workspaces                             | `done` |                                        |
+| F-02 | Root `docs/` agent documentation                        | `done` |                                        |
+| F-03 | `.cursor/rules` + project skills                        | `done` |                                        |
+| F-04 | `AGENTS.md` entry point                                 | `done` |                                        |
+| F-05 | `apps/web` Next.js scaffold                             | `done` |                                        |
+| F-06 | Tailwind v4 + shadcn pattern (`components/ui`)          | `done` | Button + theme                         |
+| F-07 | `apps/api` NestJS scaffold                              | `done` |                                        |
+| F-08 | `modules/health` + `GET /health`                        | `done` |                                        |
+| F-09 | `packages/db` Prisma package (ORM **7** + `adapter-pg`) | `done` | `prisma.config.ts`, `generated/prisma` |
+| F-10 | Prisma domain schema (User, Folder, Document, collab)   | `done` | See `docs/data-model.md`               |
+| F-11 | `@ds-word/*` package rename                             | `done` | From `@repo`                           |
+| F-12 | Remove template `apps/docs` app                         | `done` | Root `docs/` only                      |
+| F-13 | `docker-compose` Postgres                               | `done` |                                        |
+| F-14 | Web home + `/sign-in` placeholder                       | `done` |                                        |
+| F-17 | Web `schema/`, `api/`, `stores/` layout + auth stubs    | `done` | zod, RHF, zustand, react-query         |
+| F-18 | API `src/common/*` folder scaffold                      | `done` | decorators … utils                     |
+| F-15 | First Prisma migration applied locally                  | `todo` | After auth schema                      |
+| F-16 | Env files documented + local `.env` pattern             | `todo` | User copies examples                   |
 
 ---
 

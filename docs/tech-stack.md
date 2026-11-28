@@ -5,7 +5,7 @@
 | Monorepo       | Turborepo 2.x, pnpm workspaces                                                                                 |
 | Runtime        | Node ≥ 24                                                                                                      |
 | API            | NestJS (latest), class-validator where DTOs need it; **TypeScript 5.8** in `apps/api` until Nest supports TS 7 |
-| DB             | PostgreSQL, Prisma (latest), client from `@ds-word/db`                                                         |
+| DB             | PostgreSQL, **Prisma ORM 7** (`prisma-client` + `@prisma/adapter-pg`), client from `@ds-word/db`               |
 | Web            | Next.js (latest), React 19, TypeScript                                                                         |
 | UI             | shadcn/ui + Tailwind CSS v4 (in `apps/web`)                                                                    |
 | Web forms      | Zod, react-hook-form, `@hookform/resolvers`                                                                    |

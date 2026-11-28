@@ -30,11 +30,12 @@ pnpm approve-builds
 docker compose up -d
 ```
 
-3. Generate client and run migrations (once schema exists):
+3. Generate client and run migrations (Prisma 7 — connection URL in `packages/db/prisma.config.ts`):
 
 ```bash
 pnpm --filter @ds-word/db db:generate
 pnpm --filter @ds-word/db db:migrate
+pnpm --filter @ds-word/db db:ping   # optional: verify DB + adapter
 ```
 
 ## Run apps

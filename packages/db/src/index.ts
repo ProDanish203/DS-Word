@@ -1,14 +1,9 @@
-import { PrismaClient } from "@prisma/client";
+export { createPrismaClient } from "./client.js";
 
-const globalForPrisma = globalThis as typeof globalThis & {
-  prisma?: PrismaClient;
-};
-
-export const prisma = globalForPrisma.prisma ?? new PrismaClient();
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
-
-export { AuthProvider, Prisma, PrismaClient, UserRole } from "@prisma/client";
-export type * from "@prisma/client";
+export {
+  AuthProvider,
+  Prisma,
+  PrismaClient,
+  UserRole,
+} from "./generated/prisma/client.js";
+export type * from "./generated/prisma/client.js";
