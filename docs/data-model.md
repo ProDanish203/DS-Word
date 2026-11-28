@@ -10,6 +10,8 @@ Source: `packages/db/prisma/schema.prisma`
 | `password` + `salt` | Set for `EMAIL`; hashed via `common/utils/password.crypto.ts` (Node `crypto.scrypt`) |
 | `googleId` | Unique when linked to Google |
 | `role` (`UserRole`) | `USER` \| `ADMIN` — platform-wide (not document ACL) |
+| `bio` | Optional short profile text (max 500 chars) |
+| `picture` | Google OAuth avatar URL (`http…`) or S3 object key (resolved via CloudFront in API) |
 
 ## Folders
 

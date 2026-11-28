@@ -5,7 +5,7 @@ import { AuthProvider, UserRole } from "@ds-word/db";
 import type { CookieOptions, Request, Response } from "express";
 import { userSafeSelect } from "../../common/queries/user.query";
 import { PrismaService } from "../../common/services/prisma.service";
-import type { GoogleUser, JwtPayload, RequestUser } from "../../common/types/index.types";
+import type { GoogleUser, JwtPayload } from "../../common/types/index.types";
 import {
   assertDefined,
   throwError,
@@ -166,14 +166,6 @@ export class AuthService {
     return this.prisma.client.user.findFirst({ where: { email } });
   }
 
-  me(user: RequestUser) {
-    return {
-      message: "OK",
-      success: true,
-      data: { user },
-    };
-  }
-
   private async registerGoogleUser(res: Response, user: GoogleUser) {
     const fullName =
       !user.firstName && !user.lastName
@@ -186,6 +178,7 @@ export class AuthService {
         name: fullName,
         provider: AuthProvider.GOOGLE,
         googleId: user.googleId,
+        picture: user.picture || null,
       },
       select: userSafeSelect,
     });

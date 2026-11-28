@@ -11,11 +11,10 @@ import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import { ConfigService } from "@nestjs/config";
 import { UserRole } from "@ds-word/db";
 import type { Request, Response } from "express";
-import { User } from "../../common/decorators/user.decorator";
 import { Roles } from "../../common/decorators/roles.decorator";
 import { AuthGuard } from "../../common/guards/auth.guard";
 import { GoogleOAuthGuard } from "../../common/guards/google-auth.guard";
-import type { GoogleUser, RequestUser } from "../../common/types/index.types";
+import type { GoogleUser } from "../../common/types/index.types";
 import { AuthService } from "./auth.service";
 import { LoginDto, RegisterDto } from "./dto/auth.dto";
 
@@ -54,14 +53,6 @@ export class AuthController {
     @Res({ passthrough: true }) response: Response,
   ) {
     return this.authService.logout(request, response);
-  }
-
-  @Get("me")
-  @UseGuards(AuthGuard)
-  @Roles(...Object.values(UserRole))
-  @ApiOperation({ summary: "Current user from cookie or Bearer token" })
-  me(@User() user: RequestUser) {
-    return this.authService.me(user);
   }
 
   @Get("google")

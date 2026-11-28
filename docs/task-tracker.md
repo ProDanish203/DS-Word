@@ -102,7 +102,7 @@ High-level phases: [features-roadmap.md](./features-roadmap.md). This file is th
 | P-04 | Web `api/client.ts` + `ApiResult` pattern | `done` | axios + Query provider |
 | P-05 | CI pipeline (lint, typecheck, build) | `todo` | |
 | P-06 | Email provider adapter (reset, verify) | `deferred` | Phase 1 auth |
-| P-07 | Object storage adapter (exports, assets) | `deferred` | Phase 6+ |
+| P-07 | Object storage adapter (exports, assets) | `in_progress` | S3 + CloudFront `StorageService`; profiles now |
 
 ---
 
@@ -118,7 +118,7 @@ High-level phases: [features-roadmap.md](./features-roadmap.md). This file is th
 | A-03 | Password hashing (`password.crypto.ts`, scrypt + salt) | `done` | `common/utils` |
 | A-04 | Register + login API (httpOnly cookie) | `done` | |
 | A-05 | JWT auth (cookie + Bearer) | `done` | `JWT_SECRET`, `JWT_EXPIRES_IN_SECONDS` |
-| A-06 | `AuthGuard`, `@User()`, `@Roles()` | `done` | `GET /auth/me` sample |
+| A-06 | `AuthGuard`, `@User()`, `@Roles()` | `done` | Session user via `GET /users/me` |
 | A-07 | Google OAuth (API + callback) | `done` | Needs Google env vars |
 | A-08 | SSO provider interface (extensible) | `todo` | Stub second provider optional |
 | A-09 | Forgot password + reset password API | `deferred` | **Phase 2** (not Phase 1) |
@@ -136,8 +136,10 @@ High-level phases: [features-roadmap.md](./features-roadmap.md). This file is th
 
 | ID | Task | Status | Notes |
 |----|------|--------|-------|
-| U-01 | `GET/PATCH /users/me` | `todo` | After auth |
+| U-01 | `GET/PATCH /users/me` | `done` | + `PATCH /users/me/profile-picture` (multer → S3) |
 | U-02 | Account settings UI | `todo` | |
+| U-04 | Profile picture S3 + `picture` on User | `done` | External URL vs S3 key in `picture.utils` |
+| U-05 | `DELETE /users/me/profile-picture`, `GET /users/:id` | `done` | |
 | U-03 | Delete account (soft delete) | `deferred` | |
 
 ---
