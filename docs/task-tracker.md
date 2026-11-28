@@ -94,15 +94,16 @@ _Recompute Done/Todo counts when you edit module tables (approximate is fine)._
 **Scope:** CI, email, storage, observability (cross-cutting).  
 **Code:** TBD per task
 
-| ID   | Task                                                     | Status        | Notes                                             |
-| ---- | -------------------------------------------------------- | ------------- | ------------------------------------------------- |
-| P-01 | Root scripts `db:generate` / `db:migrate`                | `done`        |                                                   |
-| P-02 | `pnpm-workspace` Prisma build allowlist                  | `done`        | + `approve-builds` doc                            |
-| P-03 | API bootstrap (CORS, `api/v1`, Swagger, filter, cookies) | `done`        | `PORT` default 8000                               |
-| P-04 | Web `api/client.ts` + `ApiResult` pattern                | `done`        | axios + Query provider                            |
-| P-05 | CI pipeline (lint, typecheck, build)                     | `todo`        | Local: `format:check` + `lint` via Husky pre-push |
-| P-06 | Email provider adapter (reset, verify)                   | `deferred`    | Phase 1 auth                                      |
-| P-07 | Object storage adapter (exports, assets)                 | `in_progress` | S3 + CloudFront `StorageService`; profiles now    |
+| ID    | Task                                                     | Status        | Notes                                             |
+| ----- | -------------------------------------------------------- | ------------- | ------------------------------------------------- |
+| P-01  | Root scripts `db:generate` / `db:migrate`                | `done`        |                                                   |
+| P-02  | `pnpm-workspace` Prisma build allowlist                  | `done`        | + `approve-builds` doc                            |
+| P-03  | API bootstrap (CORS, `api/v1`, Swagger, filter, cookies) | `done`        | `PORT` default 8000                               |
+| P-04  | Web `api/client.ts` + `ApiResult` pattern                | `done`        | axios + Query provider                            |
+| P-04b | Web `api/models/*` + domain `*.api.ts` for all modules   | `done`        | `callApi`, `ApiDataResult`; no UI hooks yet       |
+| P-05  | CI pipeline (lint, typecheck, build)                     | `todo`        | Local: `format:check` + `lint` via Husky pre-push |
+| P-06  | Email provider adapter (reset, verify)                   | `deferred`    | Phase 1 auth                                      |
+| P-07  | Object storage adapter (exports, assets)                 | `in_progress` | S3 + CloudFront `StorageService`; profiles now    |
 
 ---
 

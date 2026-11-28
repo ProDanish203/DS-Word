@@ -4,24 +4,33 @@ import type {
   RegisterInput,
   ResetPasswordInput,
 } from "@/schema/auth.schema";
-import type { ApiResult } from "./types";
+import type { AuthSessionData } from "./models/auth.types";
+import type { ApiDataResultWithToken, ApiResult } from "./types";
 import api from "./client";
-import { fromEnvelope, messageFromError } from "./utils";
+import { callApiMessage, callApiWithToken } from "./utils";
 
-export const login = async ({
-  email,
-  password,
-}: LoginInput): Promise<ApiResult> => {
-  try {
-    const { data } = await api.post("/auth/login", { email, password });
-    return fromEnvelope(data);
-  } catch (error) {
-    return { success: false, response: messageFromError(error) };
-  }
+export const login = async (
+  input: LoginInput,
+): Promise<ApiDataResultWithToken<AuthSessionData>> => {
+  return callApiWithToken(() =>
+    api.post("/auth/login", { email: input.email, password: input.password }),
+  );
 };
 
-export const register = async (_input: RegisterInput): Promise<ApiResult> => {
-  return { success: false, response: "Not implemented" };
+export const register = async (
+  input: RegisterInput,
+): Promise<ApiDataResultWithToken<AuthSessionData>> => {
+  return callApiWithToken(() =>
+    api.post("/auth/register", {
+      email: input.email,
+      password: input.password,
+      name: input.name,
+    }),
+  );
+};
+
+export const logout = async (): Promise<ApiResult> => {
+  return callApiMessage(() => api.post("/auth/logout"));
 };
 
 export const forgotPassword = async (
@@ -34,4 +43,12 @@ export const resetPassword = async (
   _input: ResetPasswordInput,
 ): Promise<ApiResult> => {
   return { success: false, response: "Not implemented" };
+};
+
+/** Browser redirect — handled by API OAuth route, not XHR. */
+export const googleSignInUrl = (): string => {
+  const base = (
+    process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1"
+  ).replace(/\/$/, "");
+  return `${base}/auth/google`;
 };

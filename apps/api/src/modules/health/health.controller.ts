@@ -8,8 +8,8 @@ export class HealthController {
   constructor(private readonly healthService: HealthService) {}
 
   @Get()
-  @ApiOperation({ summary: "Service health check (includes DB connectivity)" })
-  async check() {
+  @ApiOperation({ summary: "Liveness check" })
+  check() {
     return this.healthService.check();
   }
 }
