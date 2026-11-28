@@ -30,12 +30,12 @@ High-level phases: [features-roadmap.md](./features-roadmap.md). This file is th
 
 ## Active focus
 
-| Field               | Value                                                             |
-| ------------------- | ----------------------------------------------------------------- |
-| **Phase**           | 1 — Auth                                                          |
-| **Primary module**  | `auth`                                                            |
-| **Next actionable** | Run `pnpm db:migrate`; then `apps/api/src/modules/auth/` scaffold |
-| **Blocked on**      | —                                                                 |
+| Field               | Value                                                              |
+| ------------------- | ------------------------------------------------------------------ |
+| **Phase**           | 2 — Document library (core CRUD + collaborators)                   |
+| **Primary module**  | `documents`, `collaborators`                                       |
+| **Next actionable** | `pnpm --filter @ds-word/db db:migrate`; then list/get document API |
+| **Blocked on**      | —                                                                  |
 
 _Update this table whenever the team moves to a new phase or module._
 
@@ -49,10 +49,10 @@ _Update this table whenever the team moves to a new phase or module._
 | [platform-infra](#module-platform-infra)             | 0     | 🔄 In progress | 6    | 1    | 0           |
 | [auth](#module-auth)                                 | 1     | ⬜ Not started | 0    | 13   | 0           |
 | [users](#module-users)                               | 1+    | ⬜ Not started | 0    | 3    | 0           |
-| [documents](#module-documents)                       | 2     | ⬜ Not started | 0    | 6    | 0           |
+| [documents](#module-documents)                       | 2     | 🔄 In progress | 3    | 3    | 0           |
 | [folders](#module-folders)                           | 2     | ⬜ Not started | 0    | 4    | 0           |
 | [library-search-trash](#module-library-search-trash) | 2     | ⬜ Not started | 0    | 4    | 0           |
-| [sharing](#module-sharing)                           | 3     | ⬜ Not started | 0    | 5    | 0           |
+| [sharing](#module-sharing)                           | 3     | 🔄 In progress | 2    | 3    | 0           |
 | [editor](#module-editor)                             | 4     | ⬜ Not started | 0    | 6    | 0           |
 | [collaboration](#module-collaboration)               | 5     | ⬜ Not started | 0    | 5    | 0           |
 | [export](#module-export)                             | 6     | ⬜ Not started | 0    | 4    | 0           |
@@ -149,14 +149,18 @@ _Recompute Done/Todo counts when you edit module tables (approximate is fine)._
 **Scope:** Document CRUD, metadata, content storage strategy.  
 **Code:** `apps/api/src/modules/documents/`, `apps/web/features/documents/`, Prisma models
 
-| ID   | Task                                | Status     | Notes          |
-| ---- | ----------------------------------- | ---------- | -------------- |
-| D-01 | Document + revision models          | `todo`     | Phase 2        |
-| D-02 | Create / read / update / delete API | `todo`     |                |
-| D-03 | List documents (root)               | `todo`     |                |
-| D-04 | Document detail route on web        | `todo`     |                |
-| D-05 | Autosave hook interface             | `deferred` | Phase 4 editor |
-| D-06 | Ownership + auth checks             | `todo`     | After auth     |
+| ID    | Task                                             | Status     | Notes                            |
+| ----- | ------------------------------------------------ | ---------- | -------------------------------- |
+| D-01  | Document content JSON + `DocumentComment` schema | `done`     | Revisions deferred               |
+| D-02  | Create / update name / content / delete API      | `done`     | Soft-delete → trash              |
+| D-02b | `GET` document by id                             | `done`     | Includes content                 |
+| D-03  | List documents (root)                            | `done`     | `status`, `folderId`, pagination |
+| D-03b | Restore / permanent delete trash                 | `done`     |                                  |
+| D-03c | Move folder / duplicate                          | `done`     |                                  |
+| D-04  | Document detail route on web                     | `todo`     |                                  |
+| D-05  | Autosave hook interface                          | `deferred` | Phase 4 editor                   |
+| D-06  | Ownership + auth checks                          | `done`     | `document-access.utils`          |
+| D-07  | Comment threads, seen, resolve, delete API       | `done`     | `modules/comments`; no edit yet  |
 
 ---
 
@@ -193,13 +197,19 @@ _Recompute Done/Todo counts when you edit module tables (approximate is fine)._
 **Scope:** Invites, links, roles.  
 **Code:** `apps/api/src/modules/sharing/`, web share dialogs
 
-| ID   | Task                                | Status | Notes                 |
-| ---- | ----------------------------------- | ------ | --------------------- |
-| S-01 | Share permission model              | `todo` | view / comment / edit |
-| S-02 | Invite by email API                 | `todo` |                       |
-| S-03 | Share link generation               | `todo` |                       |
-| S-04 | Accept invite flow (web)            | `todo` |                       |
-| S-05 | Enforce permissions on document API | `todo` |                       |
+| ID    | Task                                  | Status | Notes                          |
+| ----- | ------------------------------------- | ------ | ------------------------------ |
+| S-01  | Share permission model                | `done` | `DocumentRole` + access util   |
+| S-02  | Invite by email API                   | `done` | `collaborators` add with email |
+| S-02b | Collaborator add / role / remove      | `done` | `modules/collaborators`        |
+| S-02c | Revoke pending invite                 | `done` | `PATCH …/invites/:id/revoke`   |
+| S-03  | List collaborators / document invites | `done` | `includePendingInvites` query  |
+| S-04  | Accept / decline / inbox invites      | `done` | `GET/POST /invites/...`        |
+| S-04b | Extend / resend pending invites       | `done` | Default TTL 7 days on create   |
+| S-05  | Transfer ownership to ADMIN collab    | `done` | `PATCH …/ownership`            |
+| S-03  | Share link generation                 | `todo` |                                |
+| S-04  | Accept invite flow (web)              | `todo` |                                |
+| S-05  | Enforce permissions on document API   | `todo` |                                |
 
 ---
 
@@ -208,14 +218,14 @@ _Recompute Done/Todo counts when you edit module tables (approximate is fine)._
 **Scope:** Rich text Word-like editing.  
 **Code:** `apps/web/features/editor/`, optional API for snapshots
 
-| ID   | Task                                   | Status     | Notes                 |
-| ---- | -------------------------------------- | ---------- | --------------------- |
-| E-01 | Editor library choice + ADR in `docs/` | `todo`     | TipTap, Lexical, etc. |
-| E-02 | Toolbar + core formatting              | `todo`     |                       |
-| E-03 | Styles, lists, headings                | `todo`     |                       |
-| E-04 | Images / tables (stretch)              | `deferred` |                       |
-| E-05 | Persist content to API                 | `todo`     |                       |
-| E-06 | Autosave                               | `todo`     |                       |
+| ID   | Task                                   | Status     | Notes                        |
+| ---- | -------------------------------------- | ---------- | ---------------------------- |
+| E-01 | Editor library choice + ADR in `docs/` | `done`     | TipTap — `docs/decisions.md` |
+| E-02 | Toolbar + core formatting              | `todo`     |                              |
+| E-03 | Styles, lists, headings                | `todo`     |                              |
+| E-04 | Images / tables (stretch)              | `deferred` |                              |
+| E-05 | Persist content to API                 | `todo`     |                              |
+| E-06 | Autosave                               | `todo`     |                              |
 
 ---
 
@@ -250,10 +260,12 @@ _Recompute Done/Todo counts when you edit module tables (approximate is fine)._
 
 ## Changelog (task tracker)
 
-| Date       | Change                                                            |
-| ---------- | ----------------------------------------------------------------- |
-| 2025-11-28 | Initial tracker; foundation tasks marked from setup               |
-| 2025-11-28 | Web schema/api/stores + API `common/` scaffold (F-17, F-18, P-04) |
-| 2025-11-28 | Initial Prisma schema + `docs/data-model.md`; migrate pending DB  |
+| Date       | Change                                                              |
+| ---------- | ------------------------------------------------------------------- |
+| 2025-11-28 | Initial tracker; foundation tasks marked from setup                 |
+| 2025-11-28 | Web schema/api/stores + API `common/` scaffold (F-17, F-18, P-04)   |
+| 2025-11-28 | Initial Prisma schema + `docs/data-model.md`; migrate pending DB    |
+| 2025-11-29 | Document + collaborator API modules; `DocumentComment` + content    |
+| 2025-11-29 | Document list/get/trash/folder/duplicate + invite inbox & ownership |
 
 _Append a row when you materially update module status or active focus._

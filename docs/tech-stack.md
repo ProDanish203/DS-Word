@@ -10,6 +10,7 @@
 | UI             | shadcn/ui + Tailwind CSS v4 (in `apps/web`)                                                                    |
 | Web forms      | Zod, react-hook-form, `@hookform/resolvers`                                                                    |
 | Web data       | TanStack React Query (server state), Zustand (client state), axios (`api/client.ts`)                           |
+| Editor (web)   | TipTap — see [decisions.md](./decisions.md)                                                                    |
 | Auth (planned) | Credentials + OAuth (Google); session/JWT TBD in auth module design                                            |
 
 ## Package namespace

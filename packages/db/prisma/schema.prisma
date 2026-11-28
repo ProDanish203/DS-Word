@@ -41,6 +41,9 @@ model User {
   invitesSent          CollaborationInvite[]   @relation("InviteSender")
   invitesReceived      CollaborationInvite[]   @relation("InviteRecipient")
   collaboratorInvites  DocumentCollaborator[]  @relation("CollaboratorInviter")
+  commentsAuthored       DocumentComment[]       @relation("CommentAuthor")
+  commentsResolved       DocumentComment[]       @relation("CommentResolvedBy")
+  commentViews           DocumentCommentSeen[]
 
   @@index([role])
 }
@@ -71,6 +74,8 @@ enum DocumentStatus {
 model Document {
   id          String         @id @default(cuid())
   name        String
+  /// TipTap JSON document; see docs/decisions.md. Revisions may be added later.
+  content     Json?
   status      DocumentStatus @default(DRAFT)
   createdById String
   folderId    String?
@@ -82,10 +87,51 @@ model Document {
   folder        Folder?                 @relation(fields: [folderId], references: [id], onDelete: SetNull)
   collaborators DocumentCollaborator[]
   invites       CollaborationInvite[]
+  comments      DocumentComment[]
 
   @@index([createdById, status])
   @@index([folderId])
   @@index([status, deletedAt])
+}
+
+/// Threaded document comments; replies via `parentId` (see `docs/decisions.md`).
+model DocumentComment {
+  id           String    @id @default(cuid())
+  documentId   String
+  authorId     String
+  parentId     String?
+  body         String    @db.Text
+  resolvedAt   DateTime?
+  resolvedById String?
+  deletedAt    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  document   Document              @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  author     User                  @relation("CommentAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  resolvedBy User?                 @relation("CommentResolvedBy", fields: [resolvedById], references: [id], onDelete: SetNull)
+  parent     DocumentComment?      @relation("CommentThread", fields: [parentId], references: [id], onDelete: Cascade)
+  replies    DocumentComment[]     @relation("CommentThread")
+  seenBy     DocumentCommentSeen[]
+
+  @@index([documentId, createdAt])
+  @@index([documentId, parentId])
+  @@index([authorId])
+}
+
+/// Who has viewed a comment (author can list; self-views are not recorded).
+model DocumentCommentSeen {
+  id        String   @id @default(cuid())
+  commentId String
+  userId    String
+  seenAt    DateTime @default(now())
+
+  comment DocumentComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  user    User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([commentId, userId])
+  @@index([commentId])
+  @@index([userId])
 }
 
 enum DocumentRole {

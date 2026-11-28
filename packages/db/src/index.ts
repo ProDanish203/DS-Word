@@ -2,6 +2,9 @@ export { createPrismaClient } from "./client.js";
 
 export {
   AuthProvider,
+  DocumentRole,
+  DocumentStatus,
+  InviteStatus,
   Prisma,
   PrismaClient,
   UserRole,

@@ -14,6 +14,7 @@
 | [data-model.md](./data-model.md)                                   | Prisma entities, folders, collaboration                          |
 | [backend-module-architecture.md](./backend-module-architecture.md) | **API modules, `common/`, responses, queries, auth**             |
 | [api-conventions.md](./api-conventions.md)                         | API prefix, errors, Swagger                                      |
+| [decisions.md](./decisions.md)                                     | Recorded product/architecture choices (e.g. TipTap editor)       |
 | [nest-service-pattern.md](./nest-service-pattern.md)               | Pointer → backend-module-architecture                            |
 
 ## Current phase

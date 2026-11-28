@@ -28,8 +28,15 @@ Start with adjacency list; add `path` or closure only if profiling shows need.
 ## Documents
 
 - Live in optional `folderId` (`SetNull` if folder deleted).
+- `content`: TipTap JSON document ([decisions.md](./decisions.md)); revision history may be added later.
 - `status`: `DRAFT` \| `ACTIVE` \| `TRASHED`; `deletedAt` supports trash retention rules.
 - Creator `onDelete: Restrict` — delete user only after reassigning or removing documents.
+
+## Comments
+
+- **`DocumentComment`** — threaded via `parentId`; `resolvedAt` / `resolvedById`; soft `deletedAt`.
+- **`DocumentCommentSeen`** — `(commentId, userId)` unique; who viewed a comment (not the author).
+- Permissions and API: [decisions.md](./decisions.md#documentation-comments).
 
 ## Collaboration (two tables)
 
