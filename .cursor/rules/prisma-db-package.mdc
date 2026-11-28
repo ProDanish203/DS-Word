@@ -1,0 +1,12 @@
+---
+description: Prisma and migrations — packages/db only
+globs: packages/db/**/*
+alwaysApply: false
+---
+
+# Database package
+
+- All models in `packages/db/prisma/schema.prisma`.
+- Export client from `packages/db/src/index.ts`; apps import `@ds-word/db`.
+- After schema edits: `pnpm --filter @ds-word/db db:generate` and migrate.
+- Never instantiate a second PrismaClient pattern in apps — use the package export.

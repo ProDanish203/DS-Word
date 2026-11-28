@@ -1,0 +1,15 @@
+---
+description: Next.js feature-based layout for apps/web
+globs: apps/web/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Next.js (DS-Word web)
+
+- **Routes** (`app/`): route groups `(root)/`, `(auth)/`, … — thin pages; compose `features/<name>/`.
+- **Validation:** `schema/<domain>.schema.ts` — Zod + exported `*Input` types.
+- **HTTP:** `api/<domain>.api.ts` — `api/client.ts` + `fromEnvelope` / `messageFromError` from `api/utils.ts`; server shape `ApiEnvelope` in `api/types.ts`.
+- **State:** Zustand in `stores/`; server data via TanStack Query.
+- **Forms:** react-hook-form + zod resolver; no inline axios in components.
+- **shadcn** in `components/ui/`; `lib/utils.ts` for `cn`.
+- Server Components default; `"use client"` for forms, stores, query hooks.

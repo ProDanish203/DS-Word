@@ -1,0 +1,144 @@
+// Folder tree: adjacency list via `Folder.parentId`.
+// Alternatives later: materialized `path` (e.g. /a/b/c) for prefix queries,
+// or a closure table (ancestor/descendant) for fast subtree reads — see docs/data-model.md.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AuthProvider {
+  EMAIL
+  GOOGLE
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+model User {
+  id        String       @id @default(cuid())
+  email     String       @unique
+  password  String?
+  salt      String?
+  provider  AuthProvider
+  googleId  String?      @unique
+  name      String?
+  bio       String?      @db.VarChar(500)
+  role      UserRole     @default(USER)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  folders              Folder[]
+  documentsCreated     Document[]              @relation("DocumentCreator")
+  collaborations       DocumentCollaborator[]
+  invitesSent          CollaborationInvite[]   @relation("InviteSender")
+  invitesReceived      CollaborationInvite[]   @relation("InviteRecipient")
+  collaboratorInvites  DocumentCollaborator[]  @relation("CollaboratorInviter")
+
+  @@index([role])
+}
+
+model Folder {
+  id        String   @id @default(cuid())
+  name      String
+  parentId  String?
+  ownerId   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent    Folder?    @relation("FolderTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Folder[]   @relation("FolderTree")
+  owner     User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  documents Document[]
+
+  @@index([ownerId, parentId])
+  @@index([parentId])
+}
+
+enum DocumentStatus {
+  DRAFT
+  ACTIVE
+  TRASHED
+}
+
+model Document {
+  id          String         @id @default(cuid())
+  name        String
+  status      DocumentStatus @default(DRAFT)
+  createdById String
+  folderId    String?
+  deletedAt   DateTime?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  createdBy     User                    @relation("DocumentCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  folder        Folder?                 @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  collaborators DocumentCollaborator[]
+  invites       CollaborationInvite[]
+
+  @@index([createdById, status])
+  @@index([folderId])
+  @@index([status, deletedAt])
+}
+
+enum DocumentRole {
+  ADMIN
+  EDITOR
+  COMMENTOR
+  VIEWER
+}
+
+/// Active access on a document (accepted collaborators only).
+model DocumentCollaborator {
+  id          String       @id @default(cuid())
+  documentId  String
+  userId      String
+  role        DocumentRole
+  invitedById String?
+  createdAt   DateTime     @default(now())
+
+  document  Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  invitedBy User?    @relation("CollaboratorInviter", fields: [invitedById], references: [id], onDelete: SetNull)
+
+  @@unique([documentId, userId])
+  @@index([userId])
+  @@index([documentId])
+}
+
+enum InviteStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+  REVOKED
+}
+
+/// Pending / historical invites — prune ACCEPTED (and old rows) via cron.
+model CollaborationInvite {
+  id           String       @id @default(cuid())
+  documentId   String
+  role         DocumentRole
+  status       InviteStatus @default(PENDING)
+  invitedById  String
+  inviteeId    String?
+  inviteeEmail String?
+  expiresAt    DateTime?
+  respondedAt  DateTime?
+  createdAt    DateTime     @default(now())
+
+  document  Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  invitedBy User     @relation("InviteSender", fields: [invitedById], references: [id], onDelete: Cascade)
+  invitee   User?    @relation("InviteRecipient", fields: [inviteeId], references: [id], onDelete: SetNull)
+
+  @@index([documentId, status])
+  @@index([inviteeId, status])
+  @@index([inviteeEmail, status])
+  @@index([status, createdAt])
+}

@@ -1,0 +1,34 @@
+---
+description: NestJS modular structure for apps/api
+globs: apps/api/**/*.ts
+alwaysApply: false
+---
+
+# NestJS (DS-Word API)
+
+**Full guide:** `docs/backend-module-architecture.md`. **Reference module:** `modules/auth/`.
+
+## Module
+
+- `modules/<domain>/` → `.module`, `.controller`, `.service`, `dto/`, optional `strategies/`.
+- Controllers: HTTP + guards + `@User()` only; **no Prisma**.
+- Services: try/catch, `throwError`, return `{ success, message, data }`.
+
+## common/
+
+| Folder | Use |
+|--------|-----|
+| `queries/` | `*.query.ts` — all `select` / list shapes (`userSafeSelect`) |
+| `decorators/` | `@User()`, `@Roles(UserRole.*)` |
+| `guards/` | `AuthGuard`, OAuth guards |
+| `filters/` | `HttpExceptionFilter` (global) |
+| `utils/` | `throwError`, `assertDefined`, `hash.ts` |
+| `types/` | `index.types.ts`, `express.d.ts` |
+| `services/` | `PrismaService` (+ future mailer/storage) |
+
+## Rules
+
+- Prisma: `this.prisma.client.<model>`; enums from `@ds-word/db`.
+- Never inline large `select` objects in services.
+- Errors: throw via `throwError` — filter formats `{ success: false, statusCode, message }`.
+- Swagger: `@ApiTags`, `@ApiOperation`, `@ApiProperty` on DTOs.

@@ -1,3 +1,5 @@
+# DS-Word — Agent instructions
+
 <!-- BEGIN:turborepo-agent-rules -->
 
 # This is NOT the Turborepo you know
@@ -8,3 +10,12 @@ Read `docs/README.md` inside that installed package first, then read the relevan
 
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": true` in the root `turbo.json` or `turbo.jsonc` to opt in; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
 <!-- END:turborepo-agent-rules -->
+
+## Project context (read first)
+
+**Human and agent documentation lives in [`docs/`](./docs/README.md).** Before implementing features, read `docs/README.md`, **`docs/task-tracker.md`** (module status), and `docs/features-roadmap.md` (phases). Update **`docs/task-tracker.md`** when work starts or completes.
+
+Persistent IDE rules: [`.cursor/rules/`](./.cursor/rules/).  
+Project skills: [`.cursor/skills/`](./.cursor/skills/).
+
+**Current focus:** see `docs/task-tracker.md`. **API modules:** follow `docs/backend-module-architecture.md` (auth = reference).

@@ -1,0 +1,14 @@
+---
+description: DS-Word project context — read docs before coding
+alwaysApply: true
+---
+
+# DS-Word agent context
+
+1. **Start at** `docs/README.md`, then `docs/task-tracker.md` (maintain status), then `docs/features-roadmap.md` for phase boundaries.
+2. **Modular only**: no large single-file features; use Nest modules and `apps/web/features/*`.
+3. **Database**: schema and migrations live only in `packages/db` (`@ds-word/db`).
+4. **Stack**: NestJS (`apps/api`), Next.js + shadcn + Tailwind (`apps/web`), PostgreSQL + Prisma.
+5. **Scope**: minimal diffs; match existing patterns; workspace scope `@ds-word/*`.
+6. **API modules**: `docs/backend-module-architecture.md` — auth is the template.
+7. **Skills**: use `.cursor/skills/` for domain workflows (frontend, backend, db, turborepo).
